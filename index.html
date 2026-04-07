@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abanoub Nasser | IT Specialist</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* CSS Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            /* خلفية Dark Mode ناعمة */
+            background-color: #0d1117; 
+            background-image: radial-gradient(circle at top right, #1f2937, #0d1117);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #f8fafc;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 380px; /* مقاس مناسب لشاشات الموبايل */
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* Profile Section */
+        .profile {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .profile-img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            /* لون الإطار الأزرق النيون */
+            border: 3px solid #0ea5e9; 
+            box-shadow: 0 0 25px rgba(14, 165, 233, 0.3);
+            /* مهم جداً: تأكد من وجود ملف الصورة في نفس المسار */
+        }
+
+        .profile h1 {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-top: 8px;
+        }
+
+        .profile h2 {
+            font-size: 14px;
+            font-weight: 500;
+            color: #38bdf8; /* لون المسمى الوظيفي */
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Glass Panel Container */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Social Icons */
+        .social-links {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .social-link {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .social-link:hover {
+            background: rgba(14, 165, 233, 0.1);
+            color: #0ea5e9;
+            border-color: #0ea5e9;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(14, 165, 233, 0.2);
+        }
+
+        /* Action Buttons (Call/WA) */
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .action-btn {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            padding: 12px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-call {
+            background: rgba(255, 255, 255, 0.05);
+            color: #f8fafc;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-wa {
+            background: rgba(34, 197, 94, 0.1);
+            color: #22c55e;
+            border: 1px solid rgba(34, 197, 94, 0.2);
+        }
+
+        .btn-call:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-wa:hover {
+            background: rgba(34, 197, 94, 0.2);
+            border-color: #22c55e;
+            box-shadow: 0 0 15px rgba(34, 197, 94, 0.2);
+        }
+
+        /* Main Save Contact Button */
+        .save-contact-btn {
+            width: 100%;
+            padding: 16px;
+            background: transparent;
+            color: #0ea5e9;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: 2px solid #0ea5e9;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(14, 165, 233, 0.15), inset 0 0 15px rgba(14, 165, 233, 0.1);
+        }
+
+        .save-contact-btn:hover, .save-contact-btn:active {
+            background: #0ea5e9;
+            color: #0d1117;
+            box-shadow: 0 0 25px rgba(14, 165, 233, 0.4);
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="profile">
+            <img src="profile.jpg" alt="Abanoub Nasser" class="profile-img" onerror="this.src='https://via.placeholder.com/130/1f2937/0ea5e9?text=AN'">
+            
+            <h1>ABANOUB NASSER</h1>
+            <h2>IT Specialist</h2>
+        </div>
+
+        <div class="glass-card">
+            
+            <div class="social-links">
+                <a href="https://www.facebook.com/share/18PYS1q6Fk/?mibextid=wwXIfr" class="social-link" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/abanoub_nasser1" class="social-link" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/in/abanob-nasser" class="social-link" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://github.com/Abanob404" class="social-link" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="mailto:abanobnaser1@gmail.com" class="social-link" aria-label="Email"><i class="fas fa-envelope"></i></a>
+            </div>
+
+            <div class="action-buttons">
+                <a href="tel:+201223493179" class="action-btn btn-call">
+                    <i class="fas fa-phone-alt"></i> Call
+                </a>
+                <a href="https://wa.me/201223493179" class="action-btn btn-wa" target="_blank">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+
+        <button id="downloadVCF" class="save-contact-btn">
+            Save Contact
+        </button>
+    </div>
+
+    <script>
+        document.getElementById('downloadVCF').addEventListener('click', function() {
+            // تجهيز البيانات
+            const vcfData = [
+                "BEGIN:VCARD",
+                "VERSION:3.0",
+                "FN:Abanoub Nasser",
+                "ORG:Manazel Egypt",
+                "TITLE:IT Specialist",
+                "TEL;TYPE=CELL,VOICE:+201223493179",
+                "EMAIL;TYPE=PREF,INTERNET:abanobnaser1@gmail.com",
+                "URL;TYPE=LinkedIn:https://www.linkedin.com/in/abanob-nasser",
+                "URL;TYPE=GitHub:https://github.com/Abanob404",
+                "URL;TYPE=Facebook:https://www.facebook.com/abanoub.nasser0",
+                "URL;TYPE=Instagram:https://www.instagram.com/abanoub_nasser1",
+                "END:VCARD"
+            ].join("\n");
+
+            // إنشاء الملف وتحميله
+            const blob = new Blob([vcfData], { type: 'text/vcard;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            
+            link.href = url;
+            link.setAttribute('download', 'Abanoub_Nasser.vcf');
+            
+            document.body.appendChild(link);
+            link.click();
+            
+            // تنظيف بعد التحميل
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        });
+    </script>
+</body>
+</html>
